@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cab Service Platform</title>
+
+  <!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- REMIX ICON -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/reveal.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <img id="loaderGif" src="./images/preloader.gif" alt="Loading...">
+</div>
+
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+    <h2 id="formTitle">Login to Book Your Ride</h2>
+    <p id="formSubtitle">Enter your details to access cab booking services</p>
+
+    <form id="authForm" onsubmit="handleAuthSubmit(event)">
+
+      <!-- SIGNUP ONLY -->
+      <input type="text" id="fullName" placeholder="Full Name" style="display:none;">
+      
+      <input type="tel" id="phoneNumber" placeholder="Phone Number">
+
+      <!-- EMAIL -->
+      <input type="email" placeholder="Email Address" required>
+
+      <!-- PASSWORD -->
+      <div class="password-field">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <i class="fa-solid fa-eye-slash toggle-eye" id="eyeIcon" onclick="togglePassword()"></i>
+      </div>
+
+      <!-- CONFIRM PASSWORD (SIGNUP ONLY) -->
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display:none;">
+
+      <button type="submit" class="login-submit" id="submitBtn">
+        Log In
+      </button>
+
+    </form>
+
+    <p class="switch-text">
+      <span id="switchText">Don't have an account?</span>
+      <a href="javascript:void(0)" onclick="toggleAuth()">Sign up</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+
+    <div class="nav__header">
+      <div class="nav__logo">
+        <a href="index.html">
+          <img src="./images/stackly_logo.webp" class="logo-img" alt="logo">
+        </a>
+      </div>
+
+      <div class="nav__menu__btn" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+
+    <ul class="nav__links" id="nav-links">
+      <li class="dropdown">
+        <a href="index.html">Home</a>
+        <i class="ri-arrow-down-s-line arrow"></i>
+        <ul class="dropdown-menu">
+          <li><a href="index2.html">Home Page 2</a></li>
+        </ul>
+      </li>
+
+      <!-- <li><a href="about.html">About Us</a></li> -->
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+<li>
+  <a href="javascript:void(0)" onclick="openLogin()">Login</a>
+</li>
+
+<li>
+  <a href="javascript:void(0)" onclick="openSignup()" class="signup-nav">Signup</a>
+</li>
+    </ul>
+
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+  <!-- LEFT VIDEO SIDE -->
+  <div class="hero-video-box reveal-left">
+    <video autoplay muted loop playsinline>
+      <source src="./images/hero1_video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- RIGHT CONTENT SIDE -->
+  <div class="hero-content reveal-right">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <h1>Book a Ride <span>Anytime, Anywhere</span></h1>
+      <p>Quickly book reliable cabs with professional drivers and reach your destination safely and comfortably.</p>
+      <a href="404.html" class="hero-btn">Book Your Ride</a>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <h1>Affordable & Reliable <span>Cab Services</span></h1>
+      <p>Enjoy comfortable rides with transparent pricing, well-maintained vehicles, and experienced drivers.</p>
+      <a href="404.html" class="hero-btn">View Pricing</a>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <h1>24/7 Safe <span>Travel Experience</span></h1>
+      <p>Whether it's airport pickup, city rides, or long-distance travel, our drivers are ready to serve you anytime.</p>
+      <a href="404.html" class="hero-btn">Explore Services</a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!--QUICK BOOKING SECTION-->
+<section class="quick-booking">
+
+  <div class="booking-container">
+
+    <!-- LEFT SIDE -->
+    <div class="booking-left reveal-left">
+
+      <h2>Quick Cab Booking</h2>
+      <p>Book your ride instantly with our simple booking process.</p>
+
+      <!-- LOCATION -->
+      <div class="input-group">
+        <i class="ri-map-pin-fill"></i>
+        <input type="text" placeholder="Enter pickup location">
+      </div>
+
+      <!-- DESTINATION -->
+      <div class="input-group">
+        <i class="ri-flag-fill"></i>
+        <input type="text" placeholder="Enter destination">
+      </div>
+
+      <!-- DATE + TIME -->
+      <div class="date-time">
+
+        <div class="date-box">
+          <label>Date</label>
+          <div class="input-group">
+            <i class="ri-calendar-line"></i>
+            <input type="date">
+          </div>
+        </div>
+
+        <div class="time-box">
+          <label>Time</label>
+          <div class="input-group">
+            <i class="ri-time-line"></i>
+            <select id="timeSelect"></select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BUTTON -->
+      <a href="404.html" class="ride-btn">Start Ride</a>
+
+    </div>
+
+<!-- RIGHT SIDE IMAGE -->
+<div class="booking-video reveal-right">
+  <img src="./images/quick_booking_image.webp" alt="Quick Cab Booking">
+</div>
+
+  </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US SECTION -->
+ <section class="why-choose">
+
+  <div class="why-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="why-image reveal-left">
+      <img src="./images/why_choose_us.webp" alt="Cab Service">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="why-content reveal-right">
+
+      <h2>Why Choose Us</h2>
+      <p class="why-sub">
+        Experience safe, reliable, and comfortable rides with our professional cab services.
+      </p>
+
+      <div class="why-items">
+
+        <div class="why-item reveal-zoom">
+          <i class="ri-shield-check-line"></i>
+          <div>
+            <h4>Safe & Secure Rides</h4>
+            <p>All our drivers are verified and trained to ensure your journey is completely safe.</p>
+          </div>
+        </div>
+
+        <div class="why-item reveal-zoom delay-1">
+          <i class="ri-time-line"></i>
+          <div>
+            <h4>24/7 Availability</h4>
+            <p>Book a cab anytime, anywhere. Our services are available day and night.</p>
+          </div>
+        </div>
+
+        <div class="why-item reveal-zoom delay-2">
+          <i class="ri-hand-coin-line"></i>
+          <div>
+            <h4>Affordable Pricing</h4>
+            <p>Transparent pricing with no hidden charges. Travel comfortably within your budget.</p>
+          </div>
+        </div>
+
+        <div class="why-item reveal-zoom delay-3">
+          <i class="ri-map-pin-line"></i>
+          <div>
+            <h4>Fast Pickup</h4>
+            <p>Our drivers reach your location quickly so you never have to wait long.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SPECIALIZED TRAVEL SERVICES SECTION -->
+<section class="specialized-services">
+  <div class="services-container">
+    <div class="services-header reveal-fade">
+      <span class="badge-tag">WHAT WE OFFER</span>
+      <h2>Specialized Travel Services</h2>
+      <p>Whether you need a quick ride across town, a car for the entire day, or a reliable airport transfer, we have you covered.</p>
+    </div>
+    
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card reveal-zoom">
+        <div class="service-img-wrapper">
+          <img src="./images/City_Ride.webp" alt="City Rides">
+        </div>
+        <div class="service-card-body">
+          <h3>City Commutes</h3>
+          <p>Dodge traffic and arrive on time. Safe, quick, and budget-friendly point-to-point transfers across the city.</p>
+          <a href="404.html" class="service-link">Learn More <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="service-card reveal-zoom delay-1">
+        <div class="service-img-wrapper">
+          <img src="./images/hourly_rental.webp" alt="Hourly Rentals">
+        </div>
+        <div class="service-card-body">
+          <h3>Hourly Rentals</h3>
+          <p>Book by the hour and keep the cab for as long as you need. Perfect for multiple stops, business trips, or shopping days.</p>
+          <a href="404.html" class="service-link">Learn More <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="service-card reveal-zoom delay-2">
+        <div class="service-img-wrapper">
+          <img src="./images/airport_transfer.webp" alt="Airport Transfers">
+        </div>
+        <div class="service-card-body">
+          <h3>Airport Transfers</h3>
+          <p>Never miss a flight. Punctual airport pickups and drop-offs with flight tracking and professional chauffeur support.</p>
+          <a href="404.html" class="service-link">Learn More <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- STATS SHOWCASE SECTION (NEW) -->
+<section class="stats-showcase-section">
+  <div class="stats-showcase-container">
+    <div class="stats-image-side reveal-left">
+      <img src="./images/booking_image.webp" alt="QuickRide Operations">
+      <div class="stats-badge-tag">
+        <i class="ri-verified-badge-fill"></i>
+        <span>Govt. Approved Network</span>
+      </div>
+    </div>
+    
+    <div class="stats-content-side reveal-right">
+      <span class="badge-tag">OUR PERFORMANCE</span>
+      <h2>Fastest Growing Cab Network in the Region</h2>
+      <p>We are dedicated to safety, consistency, and unparalleled ride experiences for thousands of passengers every day.</p>
+      
+      <div class="stats-grid">
+        <div class="stat-box-item reveal-zoom">
+          <div class="stat-icon-circle">
+            <i class="ri-taxi-line"></i>
+          </div>
+          <h3 class="stat-number" data-target="24500" data-suffix="+">0</h3>
+          <p>Rides Completed</p>
+        </div>
+        
+        <div class="stat-box-item reveal-zoom delay-1">
+          <div class="stat-icon-circle">
+            <i class="ri-user-star-line"></i>
+          </div>
+          <h3 class="stat-number" data-target="350" data-suffix="+">0</h3>
+          <p>Verified Drivers</p>
+        </div>
+        
+        <div class="stat-box-item reveal-zoom delay-2">
+          <div class="stat-icon-circle">
+            <i class="ri-route-line"></i>
+          </div>
+          <h3 class="stat-number" data-target="120" data-suffix="+">0</h3>
+          <p>City Routes</p>
+        </div>
+        
+        <div class="stat-box-item reveal-zoom delay-3">
+          <div class="stat-icon-circle">
+            <i class="ri-shield-star-line"></i>
+          </div>
+          <h3 class="stat-number" data-target="99" data-suffix="%">0</h3>
+          <p>Safety Score</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SAFETY FIRST INITIATIVES SECTION -->
+<section class="safety-initiatives">
+  <div class="safety-container">
+    <div class="safety-content reveal-left">
+      <span class="badge-tag">SAFETY PRECAUTIONS</span>
+      <h2>Your Safety is Our Number One Priority</h2>
+      <p>We are committed to providing the safest travel experience. From driver verification to in-ride assistance, we take every step to protect you.</p>
+      
+      <div class="safety-list">
+        <div class="safety-list-item">
+          <div class="safety-icon-box">
+            <i class="ri-shield-user-fill"></i>
+          </div>
+          <div class="safety-item-text">
+            <h4>Background Verified Drivers</h4>
+            <p>Every driver undergoes strict background and criminal record checks before joining our network.</p>
+          </div>
+        </div>
+        
+        <div class="safety-list-item">
+          <div class="safety-icon-box">
+            <i class="ri-map-pin-time-fill"></i>
+          </div>
+          <div class="safety-item-text">
+            <h4>Real-time GPS Tracking</h4>
+            <p>Share your ride details and location in real-time with family and friends to let them track your journey.</p>
+          </div>
+        </div>
+        
+        <div class="safety-list-item">
+          <div class="safety-icon-box">
+            <i class="ri-alarm-warning-fill"></i>
+          </div>
+          <div class="safety-item-text">
+            <h4>Emergency SOS Support</h4>
+            <p>An in-app SOS emergency button is available to alert our 24/7 security team and local authorities instantly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="safety-image-side reveal-right">
+      <img src="./images/cab_safety.webp" alt="Cab Safety Standards">
+      <div class="floating-safety-badge">
+        <i class="ri-verified-badge-line"></i>
+        <div>
+          <h4>100% Insured</h4>
+          <p>Every ride is insured</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONAL SECTION -->
+<section class="testimonial">
+
+  <div class="testimonial-header reveal-fade">
+    <h2>What Our Customers Say</h2>
+    <p>
+      Hear from our happy passengers who trust our cab services for safe,
+      comfortable and reliable rides.
+    </p>
+  </div>
+
+  <div class="testimonial-wrapper">
+
+    <!-- CARD 1 -->
+    <div class="testimonial-card reveal-zoom">
+      <div class="shape shape-blue"></div>
+
+      <img src="./images/testy1.webp" alt="">
+
+      <div class="card-content">
+        <h3>Arun Kumar</h3>
+        <span>Regular Rider</span>
+
+        <p>
+          Excellent cab service! The driver arrived on time and the ride
+          was very comfortable.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- CARD 2 -->
+    <div class="testimonial-card reveal-zoom delay-1">
+      <div class="shape shape-green"></div>
+
+      <img src="./images/testy2.webp" alt="">
+
+      <div class="card-content">
+        <h3>Priya Sharma</h3>
+        <span>Airport Traveler</span>
+
+        <p>
+          Booking was easy and the cab was clean. I highly recommend this
+          taxi service for city travel.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- CARD 3 -->
+    <div class="testimonial-card reveal-zoom delay-2">
+      <div class="shape shape-teal"></div>
+
+      <img src="./images/testy3.webp" alt="">
+
+      <div class="card-content">
+        <h3>Rahul Verma</h3>
+        <span>Daily Commuter</span>
+
+        <p>
+          Affordable pricing and very friendly drivers. My daily commute
+          became much easier.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CORPORATE TRAVEL SOLUTIONS SECTION (NEW) -->
+<section class="corporate-promo">
+  <div class="corporate-container">
+    <div class="corporate-image reveal-left">
+      <img src="./images/corporate_travel.webp" alt="Corporate Business Travel">
+    </div>
+    <div class="corporate-content reveal-right">
+      <span class="badge-tag">FOR BUSINESSES</span>
+      <h2>Premium Corporate Travel Solutions</h2>
+      <p>Streamline your company's transportation with our dedicated corporate account. Get access to monthly billing, priority booking, employee transport, and certified executive drivers.</p>
+      
+      <div class="corporate-features">
+        <div class="c-feature">
+          <i class="ri-bill-line"></i>
+          <div>
+            <h4>Monthly Consolidated Billing</h4>
+            <p>Simplify expenses with one monthly invoice for all corporate rides.</p>
+          </div>
+        </div>
+        <div class="c-feature">
+          <i class="ri-customer-service-line"></i>
+          <div>
+            <h4>24/7 Account Support</h4>
+            <p>A dedicated account manager to assist your team at any hour.</p>
+          </div>
+        </div>
+      </div>
+      
+      <a href="404.html" class="corporate-cta-btn">Register Corporate Account</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="faq-section">
+
+  <h2 class="reveal-fade">Cab Service FAQs</h2>
+
+  <div class="faq-item reveal-zoom">
+    <div class="faq-question">
+      <h3>How do I book a cab?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      You can easily book a cab through our website or mobile app by entering your pickup and drop location, selecting your preferred vehicle, and confirming your ride.
+    </p>
+  </div>
+
+  <div class="faq-item reveal-zoom delay-1">
+    <div class="faq-question">
+      <h3>What payment methods are available?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      We accept multiple payment options including cash, credit/debit cards, UPI, and digital wallets for a smooth and convenient experience.
+    </p>
+  </div>
+
+  <div class="faq-item reveal-zoom delay-2">
+    <div class="faq-question">
+      <h3>Can I schedule a ride in advance?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      Yes, you can pre-book your ride by selecting a future date and time while booking. This ensures your cab arrives on time without any delays.
+    </p>
+  </div>
+
+  <div class="faq-item reveal-zoom delay-3">
+    <div class="faq-question">
+      <h3>Are your drivers verified?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      All our drivers go through strict background checks and verification processes to ensure passenger safety and reliability.
+    </p>
+  </div>
+
+  <div class="faq-item reveal-zoom delay-4">
+    <div class="faq-question">
+      <h3>What should I do if I cancel my ride?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      You can cancel your ride anytime through the app or website. Cancellation charges may apply depending on the timing of the cancellation.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- INTERACTIVE FARE CALCULATOR SECTION (NEW) -->
+<section class="fare-estimator">
+  <div class="estimator-container">
+    <div class="estimator-content reveal-left">
+      <h2>Interactive Fare Estimator</h2>
+      <p>Estimate your journey cost instantly by entering the distance and selecting your preferred cab class.</p>
+      
+      <form class="estimator-form" onsubmit="calculateFare(event, 'home1')">
+        <div class="calc-group">
+          <label for="home1calcDistance">Estimated Distance (km)</label>
+          <div class="calc-input-wrapper">
+            <i class="ri-pin-distance-line"></i>
+            <input type="number" id="home1calcDistance" min="1" placeholder="Enter distance in km" required>
+          </div>
+        </div>
+        
+        <div class="calc-group">
+          <label for="home1calcCabType">Select Cab Type</label>
+          <div class="calc-input-wrapper">
+            <i class="ri-taxi-line"></i>
+            <select id="home1calcCabType" required>
+              <option value="" disabled selected>Choose a cab...</option>
+              <option value="12">Economy Cab (₹12/km)</option>
+              <option value="18">Standard Cab (₹18/km)</option>
+              <option value="25">Business Cab (₹25/km)</option>
+            </select>
+          </div>
+        </div>
+        
+        <button type="submit" class="calc-btn-submit">Calculate Estimated Fare</button>
+      </form>
+    </div>
+    
+    <div class="estimator-result-box reveal-right" id="home1calcResult">
+      <div class="dispatch-map-mockup">
+        <!-- Visual map grid lines -->
+        <div class="map-grid-bg"></div>
+        
+        <!-- Interactive route graphic -->
+        <div class="route-line-container">
+          <div class="route-point point-a">
+            <span class="point-dot"></span>
+            <span class="point-label">Pickup</span>
+          </div>
+          <div class="route-path-glowing">
+            <i class="ri-taxi-fill moving-cab"></i>
+          </div>
+          <div class="route-point point-b">
+            <span class="point-dot"></span>
+            <span class="point-label">Destination</span>
+          </div>
+        </div>
+        
+        <!-- Glass card floating over map -->
+        <div class="fare-receipt-card">
+          <div class="receipt-header">
+            <h4>Estimated Fare</h4>
+            <span class="price-display" id="home1calcPrice">₹0</span>
+          </div>
+          <div class="receipt-details">
+            <div class="receipt-row">
+              <span>Ride Class:</span>
+              <span id="home1calcCabClass" class="text-highlight">Economy Cab</span>
+            </div>
+            <div class="receipt-row">
+              <span>Distance:</span>
+              <span id="home1calcDistanceVal" class="text-highlight">0 km</span>
+            </div>
+          </div>
+          <a href="404.html" class="estimator-book-btn">Confirm & Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cab-section">
+
+  <h2 class="cab-heading reveal-fade">Choose Your Comfortable Cab</h2>
+
+  <div class="cab-container">
+
+    <!-- ECONOMY -->
+    <div class="cab-card reveal-zoom">
+      <img src="images/cab.png" alt="">
+      <h3>Economy Cab</h3>
+      <p>✔ 4 Seats<br>✔ Affordable ride<br>✔ Best for daily travel</p>
+      <h4>₹12/km</h4>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="cab-card active reveal-zoom delay-1">
+      <img src="images/cab.png" alt="">
+      <h3>Standard Cab</h3>
+      <p>✔ 4-5 Seats<br>✔ AC comfort<br>✔ Premium experience</p>
+      <h4>₹18/km</h4>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="cab-card reveal-zoom delay-2">
+      <img src="images/cab.png" alt="">
+      <h3>Business Cab</h3>
+      <p>✔ 6-7 Seats<br>✔ Luxury interior<br>✔ Corporate travel</p>
+      <h4>₹25/km</h4>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROMO & OPPORTUNITIES CTA SECTION -->
+<section class="promo-cta-banner">
+  <div class="promo-cta-container reveal-fade">
+    <div class="promo-cta-content">
+      <span class="promo-badge">EXCLUSIVE PROMO</span>
+      <h2>Get 20% Off Your First Ride with Us!</h2>
+      <p>Experience the ultimate comfort and reliability of our cab services. Book your first ride today and use the promo code to enjoy a flat 20% discount.</p>
+      <div class="promo-code-box">
+        <span>PROMO CODE:</span>
+        <strong id="promoCodeText">RIDE20</strong>
+        <button onclick="copyPromoCode()" class="copy-promo-btn" title="Copy Code"><i class="ri-file-copy-line"></i></button>
+      </div>
+      <div class="promo-cta-actions">
+        <a href="404.html" class="promo-btn-primary">Book a Ride Now</a>
+        <a href="404.html" class="promo-btn-secondary">Create Account</a>
+      </div>
+    </div>
+    <div class="promo-cta-image">
+      <img src="./images/cta_image.webp" alt="Cab Promo Offer" class="floating-promo-img">
+    </div>
+  </div>
+</section>
+
+
+<!-- APP DOWNLOAD PROMO SECTION (NEW) -->
+<section class="app-download-promo">
+  <div class="app-promo-container">
+    <div class="app-promo-content reveal-left">
+      <h2>Download Our Mobile App</h2>
+      <p>Get a cab in seconds! Book, track in real-time, and manage all your payments directly from your phone. Available for Android and iOS devices.</p>
+      
+      <div class="app-download-features">
+        <div class="app-f-item">
+          <i class="ri-map-pin-user-line"></i>
+          <span>Live Ride Tracking</span>
+        </div>
+        <div class="app-f-item">
+          <i class="ri-wallet-3-line"></i>
+          <span>Secure Cashless Payments</span>
+        </div>
+        <div class="app-f-item">
+          <i class="ri-percent-line"></i>
+          <span>Exclusive App Promos</span>
+        </div>
+      </div>
+      
+      <div class="download-store-buttons">
+        <a href="404.html" class="store-btn">
+          <i class="fa-brands fa-apple"></i>
+          <div class="store-text">
+            <span>Download on the</span>
+            <strong>App Store</strong>
+          </div>
+        </a>
+        <a href="404.html" class="store-btn">
+          <i class="fa-brands fa-google-play"></i>
+          <div class="store-text">
+            <span>Get it on</span>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="app-promo-image reveal-right">
+      <img src="./images/Outstation_Trip.webp" alt="Mobile App Screen Mockup">
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION -->
+<footer class="gov-footer">
+
+  <div class="footer-container">
+
+    <!-- ABOUT CAB SERVICE -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./images/stackly_logo.webp" alt="Cab Service Logo">
+      </div>
+
+      <p>
+        Our cab service provides safe, reliable, and affordable rides
+        for city travel, airport transfers, and long-distance journeys.
+        With professional drivers and well-maintained vehicles,
+        we ensure a comfortable travel experience anytime, anywhere.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <!-- <li><a href="about.html">About Us</a></li> -->
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book a Ride</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL MEDIA -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul class="social-links">
+        <li>
+          <a href="404.html"><i class="ri-facebook-fill"></i> Facebook</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-twitter-x-line"></i> Twitter</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-instagram-line"></i> Instagram</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-linkedin-fill"></i> LinkedIn</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-youtube-fill"></i> YouTube</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- OUR SERVICES -->
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="404.html">City Rides</a></li>
+        <li><a href="404.html">Airport Pickup & Drop</a></li>
+        <li><a href="404.html">Outstation Trips</a></li>
+        <li><a href="404.html">Hourly Rentals</a></li>
+        <li><a href="404.html">Corporate Travel</a></li>
+      </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-col">
+      <h4>Customer Support</h4>
+      <ul>
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">Booking Support</a></li>
+        <li><a href="404.html">Safety Guidelines</a></li>
+        <li><a href="404.html">Driver Registration</a></li>
+        <li><a href="404.html">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2026 QuickRide Cab Services | All Rights Reserved</p>
+  </div>
+
+</footer>
+<script>
+const faqs = document.querySelectorAll(".faq-item");
+
+faqs.forEach(faq => {
+  const question = faq.querySelector(".faq-question");
+  const answer = faq.querySelector(".faq-answer");
+  const icon = faq.querySelector(".icon");
+
+  question.addEventListener("click", () => {
+
+    // Close others
+    faqs.forEach(item => {
+      if(item !== faq){
+        item.classList.remove("active");
+        item.querySelector(".faq-answer").style.maxHeight = null;
+        item.querySelector(".icon").innerText = "+";
+      }
+    });
+
+    // Toggle current
+    faq.classList.toggle("active");
+
+    if(faq.classList.contains("active")){
+      answer.style.maxHeight = answer.scrollHeight + "px";
+      icon.innerText = "−";
+    } else {
+      answer.style.maxHeight = null;
+      icon.innerText = "+";
+    }
+
+  });
+});
+
+
+const slides = document.querySelectorAll(".hero-slide");
+let index = 0;
+
+function showSlide(){
+
+  slides.forEach(slide=>{
+    slide.classList.remove("active");
+  });
+
+  slides[index].classList.add("active");
+
+  index++;
+
+  if(index === slides.length){
+    index = 0;
+  }
+
+}
+
+setInterval(showSlide,4000);
+
+//QUICK BOOKING SECTION
+const timeSelect = document.getElementById("timeSelect");
+
+function generateTimes(){
+
+  for(let hour=0; hour<24; hour++){
+
+    for(let min=0; min<60; min+=15){
+
+      let h = hour.toString().padStart(2,"0");
+      let m = min.toString().padStart(2,"0");
+
+      let time = `${h}:${m}`;
+
+      const option = document.createElement("option");
+      option.value = time;
+      option.textContent = time;
+
+      timeSelect.appendChild(option);
+
+    }
+
+  }
+
+}
+
+generateTimes();
+</script>
+<script src="./js/script.js"></script>
+</body>
+</html>

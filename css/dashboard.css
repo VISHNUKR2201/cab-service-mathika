@@ -1,0 +1,478 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#0f1320;
+color:#fff;
+}
+
+html, body{
+    overflow-x: hidden;
+}
+
+.dashboard{
+display:flex;
+min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.cab-sidebar{
+width:260px;
+background:#151821;
+padding:30px 20px;
+position:fixed;
+height:100vh;
+overflow-y:auto;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:40px;
+}
+
+.logo-box{
+background:#F7A920;
+padding:8px 12px;
+border-radius:6px;
+}
+
+.menu{
+list-style:none;
+}
+
+.menu-item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+margin-bottom:10px;
+transition:.2s;
+}
+
+.menu-item a{
+display:flex;
+align-items:center;
+gap:12px;
+color:#fff;
+text-decoration:none;
+width:100%;
+}
+
+.menu-item:hover{
+background:#22263a;
+}
+
+.active{
+background: transparent;
+border: #fff 2px solid;
+color: #fff;
+}
+
+.active:hover{
+    background: #F7A920;
+    border: none;
+}
+
+/* MAIN */
+
+.main-content{
+margin-left:260px;
+width:calc(100% - 260px);
+padding:30px;
+}
+
+/* HEADER */
+
+.welcome-box{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.user-info{
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.user-info img{
+width:45px;
+border-radius:50%;
+}
+
+.notification{
+background:#fff;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.notification:hover{
+background:#F7A920;
+}
+
+/* STATS */
+
+.cab-stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.stat-card{
+background:linear-gradient(135deg,#1f2333,#2c3150);
+padding:25px;
+border-radius:12px;
+transition:.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-3px);
+}
+
+.growth{
+display:inline-block;
+margin-top:10px;
+font-size:13px;
+padding:4px 8px;
+border-radius:6px;
+}
+
+.up{
+background:#163d2a;
+color:#37d67a;
+}
+
+.down{
+background:#3d1d1d;
+color:#ff5c5c;
+}
+
+/* ANALYTICS */
+
+.cab-analytics{
+display:grid;
+grid-template-columns:2fr 1.5fr 1fr;
+gap:20px;
+margin-bottom:40px;
+}
+
+.analytics-card{
+background:#1f2333;
+padding:25px;
+border-radius:12px;
+}
+
+.card-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+/* ============================= */
+/* RIDE ACTIVITY SECTION */
+/* ============================= */
+
+.cab-rides-history{
+margin-top:40px;
+background:#1f2333;
+padding:25px;
+border-radius:12px;
+}
+
+/* HEADER */
+
+.services-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.services-header h3{
+font-size:18px;
+font-weight:600;
+}
+
+/* FILTER BUTTONS */
+
+.service-time{
+display:flex;
+gap:10px;
+}
+
+.service-time button{
+background:#151821;
+border:none;
+color:#aaa;
+padding:6px 14px;
+border-radius:20px;
+cursor:pointer;
+transition:.2s;
+font-size:13px;
+}
+
+.service-time button:hover{
+background:#2a2f44;
+}
+
+.service-time .active{
+background:#5a63f2;
+color:#fff;
+}
+
+/* TABLE */
+
+.services-table{
+display:flex;
+flex-direction:column;
+gap:12px;
+width:100%;
+overflow:hidden;
+}
+
+/* ROW */
+
+.service-row{
+display:grid;
+grid-template-columns:60px 1.5fr 1.5fr 1fr 1fr 1fr 100px;
+align-items:center;
+padding:14px 12px;
+border-radius:10px;
+background:#151821;
+transition:.2s;
+width:100%;
+}
+
+
+.service-row:hover{
+background:#1b2030;
+}
+
+/* HEADER ROW */
+
+.service-row.header{
+background:transparent;
+color:#8e97a8;
+font-size:13px;
+}
+
+/* DRIVER */
+
+.dept{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.dept i{
+font-size:18px;
+color:#6c7cff;
+}
+
+/* REQUEST */
+
+.requests{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.requests i{
+color:#a855f7;
+}
+
+/* CHANGE */
+
+.change.up{
+color:#37d67a;
+}
+
+.change.down{
+color:#ff5c5c;
+}
+
+/* STATUS */
+
+.status{
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+text-align:center;
+}
+
+.status.active{
+background:#163d2a;
+color:#37d67a;
+}
+
+.status.inactive{
+background:#3d1d1d;
+color:#ff5c5c;
+}
+
+/* ACTION BUTTON */
+
+.action-btn{
+background:#37d67a;
+color:#000;
+border:none;
+padding:6px 16px;
+border-radius:20px;
+cursor:pointer;
+font-size:13px;
+text-decoration:none;
+transition:.2s;
+}
+
+.action-btn:hover{
+background:#2bc46a;
+}
+
+@media (max-width:768px){
+
+/* HIDE SIDEBAR */
+
+.cab-sidebar{
+display:none;
+}
+
+/* MAIN CONTENT FULL WIDTH */
+
+.main-content{
+margin-left:0;
+width:100%;
+padding:25px 20px;
+}
+
+/* HEADER */
+
+.welcome-box{
+flex-direction:column;
+gap:15px;
+align-items:center;
+text-align:center;
+}
+
+/* USER INFO */
+
+.user-info{
+flex-direction:column;
+gap:8px;
+}
+
+/* STATS */
+
+.cab-stats{
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+/* ANALYTICS */
+
+.cab-analytics{
+grid-template-columns:1fr;
+gap:20px;
+}
+
+/* TABLE SCROLL */
+
+.services-table{
+width:100%;
+overflow:hidden;
+}
+
+.service-row{
+grid-template-columns:40px 1fr 1fr 1fr;
+gap:10px;
+font-size:13px;
+}
+
+.service-row span:nth-child(5),
+.service-row span:nth-child(6),
+.service-row span:nth-child(7){
+display:none;
+}
+
+}
+
+@media (max-width:360px){
+
+/* SIDEBAR HIDDEN */
+
+.cab-sidebar{
+display:none;
+}
+
+/* MAIN CONTENT */
+
+.main-content{
+margin-left:0;
+width:100%;
+padding:20px 15px;
+}
+
+/* HEADER */
+
+.welcome-box{
+flex-direction:column;
+gap:12px;
+align-items:center;
+text-align:center;
+}
+
+/* USER */
+
+.user-info{
+flex-direction:column;
+gap:6px;
+}
+
+/* STATS */
+
+.cab-stats{
+grid-template-columns:1fr;
+gap:16px;
+}
+
+/* ANALYTICS */
+
+.cab-analytics{
+grid-template-columns:1fr;
+gap:16px;
+}
+
+/* TABLE */
+
+.services-table{
+width:100%;
+overflow:hidden;
+}
+
+.service-row{
+grid-template-columns:40px 1fr 1fr;
+gap:8px;
+font-size:12px;
+}
+
+/* hide extra columns */
+
+.service-row span:nth-child(4),
+.service-row span:nth-child(5),
+.service-row span:nth-child(6),
+.service-row span:nth-child(7){
+display:none;
+}
+
+}

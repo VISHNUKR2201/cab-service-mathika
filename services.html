@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cab Service Platform</title>
+
+  <!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- REMIX ICON -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/services.css">
+  <link rel="stylesheet" href="./css/reveal.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<!-- <div id="preloader">
+  <img id="loaderGif" src="./images/preloader.gif" alt="Loading...">
+</div> -->
+
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+    <h2 id="formTitle">Login to Book Your Ride</h2>
+    <p id="formSubtitle">Enter your details to access cab booking services</p>
+
+    <form id="authForm" onsubmit="handleAuthSubmit(event)">
+
+      <!-- SIGNUP ONLY -->
+      <input type="text" id="fullName" placeholder="Full Name" style="display:none;">
+      
+      <input type="tel" id="phoneNumber" placeholder="Phone Number">
+
+      <!-- EMAIL -->
+      <input type="email" placeholder="Email Address" required>
+
+      <!-- PASSWORD -->
+      <div class="password-field">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <i class="fa-solid fa-eye-slash toggle-eye" id="eyeIcon" onclick="togglePassword()"></i>
+      </div>
+
+      <!-- CONFIRM PASSWORD (SIGNUP ONLY) -->
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display:none;">
+
+      <button type="submit" class="login-submit" id="submitBtn">
+        Log In
+      </button>
+
+    </form>
+
+    <p class="switch-text">
+      <span id="switchText">Don't have an account?</span>
+      <a href="javascript:void(0)" onclick="toggleAuth()">Sign up</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+
+    <div class="nav__header">
+      <div class="nav__logo">
+        <a href="index.html">
+          <img src="./images/stackly_logo.webp" class="logo-img" alt="logo">
+        </a>
+      </div>
+
+      <div class="nav__menu__btn" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+
+    <ul class="nav__links" id="nav-links">
+      <li class="dropdown">
+        <a href="index.html">Home</a>
+        <i class="ri-arrow-down-s-line arrow"></i>
+        <ul class="dropdown-menu">
+          <li><a href="index2.html">Home Page 2</a></li>
+        </ul>
+      </li>
+
+      <!-- <li><a href="about.html">About Us</a></li> -->
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+<li>
+  <a href="javascript:void(0)" onclick="openLogin()">Login</a>
+</li>
+
+<li>
+  <a href="javascript:void(0)" onclick="openSignup()" class="signup-nav">Signup</a>
+</li>
+    </ul>
+
+  </nav>
+</header>
+
+
+<!-- CAB SUPPORT SECTION -->
+<section class="cab-support">
+
+  <!-- BACKGROUND IMAGE -->
+  <div class="cab-bg"></div>
+
+  <!-- DARK OVERLAY -->
+  <div class="cab-overlay"></div>
+
+  <!-- CENTER CONTENT -->
+  <div class="cab-content">
+    <div class="cab-text reveal-fade">
+
+      <h1>Need a Ride or Help Booking?</h1>
+
+      <p>
+        Our cab support team is available 24/7 to help you with ride
+        bookings, airport pickups, city travel, and any assistance
+        you need during your journey.
+      </p>
+
+      <div class="cab-buttons">
+        <a href="404.html" class="cab-btn ride-call">
+          <i class="ri-phone-line"></i> Call for Ride
+        </a>
+
+        <a href="404.html" class="cab-btn ride-support">
+          <i class="ri-customer-service-2-line"></i> Customer Support
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+
+<!-- CAB APP SECTION -->
+<section class="cab-app">
+
+  <div class="cab-app-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="cab-app-image reveal-left">
+      <img src="./images/service_image.webp" alt="Cab Booking App">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="cab-app-content reveal-right">
+
+      <h4>OUR CAB SERVICE</h4>
+
+      <h2>Book Your Ride Anytime, Anywhere</h2>
+
+      <p>
+        Our cab booking service makes traveling simple and convenient.
+        Whether you need a quick city ride, airport transfer, or
+        long-distance trip, our professional drivers ensure a safe,
+        comfortable, and affordable journey every time.
+      </p>
+
+      <p>
+        Experience reliable transportation with easy booking,
+        real-time ride tracking, and multiple vehicle options.
+        Travel stress-free with our trusted cab services.
+      </p>
+
+      <a href="404.html" class="cab-app-btn">Book a Ride</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW CAB SERVICE WORKS -->
+<section class="cab-steps">
+
+  <h2 class="steps-title reveal-fade">How Our Cab Service Works</h2>
+
+  <div class="steps-container">
+
+    <!-- STEP 1 -->
+    <div class="step-box reveal-zoom">
+      <div class="step-icon">
+        <i class="ri-smartphone-line"></i>
+      </div>
+
+      <div class="step-text">
+        <h4>Book Your Ride</h4>
+        <ul>
+          <li>Open our cab booking app or website</li>
+          <li>Enter your pickup location</li>
+          <li>Choose your destination</li>
+          <li>Select the vehicle type</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- STEP 2 -->
+    <div class="step-box reveal-zoom delay-1">
+      <div class="step-icon">
+        <i class="ri-map-pin-line"></i>
+      </div>
+
+      <div class="step-text">
+        <h4>Confirm Your Trip</h4>
+        <ul>
+          <li>Check estimated fare</li>
+          <li>Choose preferred payment method</li>
+          <li>Confirm your ride instantly</li>
+          <li>Your driver will be assigned</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- STEP 3 -->
+    <div class="step-box reveal-zoom delay-2">
+      <div class="step-icon">
+        <i class="ri-taxi-line"></i>
+      </div>
+
+      <div class="step-text">
+        <h4>Your Driver Arrives</h4>
+        <ul>
+          <li>Track your driver on the map</li>
+          <li>See driver details and vehicle info</li>
+          <li>Driver arrives at your pickup point</li>
+          <li>Enjoy a safe ride</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- STEP 4 -->
+    <div class="step-box reveal-zoom delay-3">
+      <div class="step-icon">
+        <i class="ri-star-smile-line"></i>
+      </div>
+
+      <div class="step-text">
+        <h4>Complete Your Ride</h4>
+        <ul>
+          <li>Reach your destination safely</li>
+          <li>Make payment easily</li>
+          <li>Rate your driver</li>
+          <li>Share feedback about your ride</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="pricing-section">
+
+  <h2 class="pricing-heading reveal-fade">Choose Your Ride</h2>
+  <p class="pricing-subtitle reveal-fade delay-1">Flexible pricing for every journey</p>
+
+  <div class="pricing-container">
+
+    <!-- BASIC -->
+    <div class="pricing-card reveal-zoom">
+      <h3>Economy</h3>
+      <h1>₹12<span>/km</span></h1>
+      <ul>
+        <li>✔ 4 Seater</li>
+        <li>✔ Budget Friendly</li>
+        <li>✔ AC Available</li>
+      </ul>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+    <!-- POPULAR -->
+    <div class="pricing-card popular reveal-zoom delay-1">
+      <div class="badge">Most Popular</div>
+      <h3>Standard</h3>
+      <h1>₹18<span>/km</span></h1>
+      <ul>
+        <li>✔ 4-5 Seater</li>
+        <li>✔ Comfortable Ride</li>
+        <li>✔ Priority Booking</li>
+      </ul>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pricing-card reveal-zoom delay-2">
+      <h3>Luxury</h3>
+      <h1>₹25<span>/km</span></h1>
+      <ul>
+        <li>✔ 6-7 Seater</li>
+        <li>✔ Premium Interior</li>
+        <li>✔ Corporate Travel</li>
+      </ul>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SPECIAL PACKAGES SECTION (NEW) -->
+<section class="special-packages">
+  <div class="packages-header reveal-fade">
+    <span class="badge-tag">OUTSTATION PACKAGES</span>
+    <h2>Popular Flat-Rate Packages</h2>
+    <p>Enjoy comfortable long-distance travel to popular destinations with our transparent flat-rate outstation deals.</p>
+  </div>
+  <div class="packages-container">
+    <div class="package-card reveal-zoom">
+      <div class="package-image">
+        <img src="./images/Outstation_Trip.webp" alt="Outstation Trip">
+        <div class="package-price">₹2,499<span>/one-way</span></div>
+      </div>
+      <div class="package-content">
+        <h3>Delhi to Agra Tour</h3>
+        <p>Explore the Taj Mahal with a comfortable sedan ride. Includes state taxes and toll fees.</p>
+        <a href="404.html" class="package-btn">Book Package</a>
+      </div>
+    </div>
+    <div class="package-card reveal-zoom delay-1">
+      <div class="package-image">
+        <img src="./images/City_Ride.webp" alt="City Ride">
+        <div class="package-price">₹1,899<span>/one-way</span></div>
+      </div>
+      <div class="package-content">
+        <h3>Mumbai to Pune</h3>
+        <p>Smooth transit across the expressway. Safe and reliable travel for business or leisure.</p>
+        <a href="404.html" class="package-btn">Book Package</a>
+      </div>
+    </div>
+    <div class="package-card reveal-zoom delay-2">
+      <div class="package-image">
+        <img src="./images/airport_transfer.webp" alt="Airport Transfer">
+        <div class="package-price">₹1,199<span>/flat-rate</span></div>
+      </div>
+      <div class="package-content">
+        <h3>Airport Super Saver</h3>
+        <p>Flat rates to and from the international airport from any point in the city center.</p>
+        <a href="404.html" class="package-btn">Book Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="safety-section">
+
+  <h2 class="safety-heading reveal-fade">Your Safety is Our Priority</h2>
+  <p class="safety-subtitle reveal-fade delay-1">We ensure every ride is secure, reliable, and worry-free</p>
+
+  <div class="safety-container">
+
+    <!-- CARD 1 -->
+    <div class="safety-card reveal-zoom">
+      <i class="ri-shield-check-line"></i>
+      <h3>Verified Drivers</h3>
+      <p>All drivers undergo strict background checks and verification processes.</p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="safety-card reveal-zoom delay-1">
+      <i class="ri-map-pin-line"></i>
+      <h3>Live Tracking</h3>
+      <p>Track your ride in real-time and share your trip details with loved ones.</p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="safety-card reveal-zoom delay-2">
+      <i class="ri-alarm-warning-line"></i>
+      <h3>Emergency Support</h3>
+      <p>Quick access to SOS support in case of emergencies during your trip.</p>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="safety-card reveal-zoom delay-3">
+      <i class="ri-customer-service-2-line"></i>
+      <h3>24/7 Assistance</h3>
+      <p>Our support team is available round the clock to help you anytime.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- EVENT FLEET PROMO SECTION (NEW) -->
+<section class="event-fleet-promo">
+  <div class="event-promo-container">
+    <div class="event-promo-content reveal-left">
+      <span class="badge-tag">PREMIUM RIDES</span>
+      <h2>Special Event & Luxury Fleet Booking</h2>
+      <p>Make your special occasions unforgettable. We provide premium luxury vehicles (Mercedes, BMW, Audi) with professional chauffeurs for weddings, corporate events, VIP pickup, and luxury city tours.</p>
+      
+      <div class="event-promo-checklist">
+        <div class="checklist-item">
+          <i class="ri-checkbox-circle-fill"></i>
+          <span>Suited, professional executive chauffeurs</span>
+        </div>
+        <div class="checklist-item">
+          <i class="ri-checkbox-circle-fill"></i>
+          <span>Custom itinerary and multi-stop booking options</span>
+        </div>
+        <div class="checklist-item">
+          <i class="ri-checkbox-circle-fill"></i>
+          <span>Decorated cars for weddings and ceremonies</span>
+        </div>
+      </div>
+      
+      <a href="404.html" class="event-cta-btn">Inquire for Luxury Events</a>
+    </div>
+    <div class="event-promo-image reveal-right">
+      <img src="./images/corporate_travel.webp" alt="Luxury Event Fleet">
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION -->
+<footer class="gov-footer">
+
+  <div class="footer-container">
+
+    <!-- ABOUT CAB SERVICE -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./images/stackly_logo.webp" alt="Cab Service Logo">
+      </div>
+
+      <p>
+        Our cab service provides safe, reliable, and affordable rides
+        for city travel, airport transfers, and long-distance journeys.
+        With professional drivers and well-maintained vehicles,
+        we ensure a comfortable travel experience anytime, anywhere.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book a Ride</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL MEDIA -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul class="social-links">
+        <li>
+          <a href="404.html"><i class="ri-facebook-fill"></i> Facebook</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-twitter-x-line"></i> Twitter</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-instagram-line"></i> Instagram</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-linkedin-fill"></i> LinkedIn</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-youtube-fill"></i> YouTube</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- OUR SERVICES -->
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="404.html">City Rides</a></li>
+        <li><a href="404.html">Airport Pickup & Drop</a></li>
+        <li><a href="404.html">Outstation Trips</a></li>
+        <li><a href="404.html">Hourly Rentals</a></li>
+        <li><a href="404.html">Corporate Travel</a></li>
+      </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-col">
+      <h4>Customer Support</h4>
+      <ul>
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">Booking Support</a></li>
+        <li><a href="404.html">Safety Guidelines</a></li>
+        <li><a href="404.html">Driver Registration</a></li>
+        <li><a href="404.html">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2026 QuickRide Cab Services | All Rights Reserved</p>
+  </div>
+
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

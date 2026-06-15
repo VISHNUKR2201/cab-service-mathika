@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CabFleet Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="./css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+<aside class="cab-sidebar">
+
+<div class="logo">
+<span class="logo-box">C</span>
+<h2>CabFleet</h2>
+</div>
+
+<ul class="menu">
+
+<li class="menu-item active">
+<i class="ri-dashboard-line"></i> Dashboard
+</li>
+
+<li class="menu-item">
+<a href="index.html">
+<i class="ri-home-4-line"></i> Back Home
+</a>
+</li>
+
+</ul>
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+<section class="dashboard-top">
+
+<div class="welcome-box">
+
+<div class="user-info">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+<div>
+<h2>Hello, Fleet Manager 👋</h2>
+<p>Welcome to CabFleet Management Dashboard</p>
+</div>
+
+</div>
+
+<a href="404.html">
+<div class="notification">
+<i class="ri-notification-3-line"></i>
+</div>
+</a>
+
+</div>
+
+</section>
+
+
+<!-- STAT CARDS -->
+<section class="cab-stats">
+
+<div class="stat-card">
+<p>Total Drivers</p>
+<h2>1,240</h2>
+<span class="growth up">↑ 5.1%</span>
+</div>
+
+<div class="stat-card">
+<p>Total Rides Today</p>
+<h2>5,842</h2>
+<span class="growth up">↑ 2.7%</span>
+</div>
+
+<div class="stat-card">
+<p>Ride Complaints</p>
+<h2>128</h2>
+<span class="growth down">↓ 1.2%</span>
+</div>
+
+<div class="stat-card">
+<p>Customer Rating</p>
+<h2>4.8 ★</h2>
+<span class="growth up">↑ 0.3%</span>
+</div>
+
+</section>
+
+
+<!-- ANALYTICS -->
+<section class="cab-analytics">
+
+<!-- LINE CHART -->
+<div class="analytics-card">
+
+<div class="card-header">
+<h3>Weekly Ride Analytics</h3>
+
+</div>
+
+<canvas id="serviceChart"></canvas>
+
+</div>
+
+
+<!-- DONUT -->
+<div class="analytics-card">
+
+<h3>Ride Category Distribution</h3>
+
+<canvas id="budgetChart"></canvas>
+
+</div>
+
+
+<!-- RIGHT PANEL -->
+<div class="analytics-card right-panel">
+
+<h3>Fleet Performance</h3>
+<br>
+
+<div class="circle-box">
+
+<div class="circle">
+<span>82%</span>
+<p>City Rides</p>
+</div>
+<br>
+
+<div class="circle">
+<span>67%</span>
+<p>Airport Trips</p>
+</div>
+<br>
+
+<div class="circle">
+<span>74%</span>
+<p>Outstation Trips</p>
+</div>
+<br>
+
+</div>
+
+<h3 class="citizen-title">Total Riders</h3>
+
+<h2>250,420</h2>
+<br>
+
+<div class="citizen-bar">
+<div class="male">52% Male</div>
+<br>
+<div class="female">48% Female</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SERVICE HISTORY -->
+<section class="cab-rides-history">
+
+<div class="services-header">
+
+<h3>Recent Ride Activity</h3>
+
+</div>
+
+
+<div class="services-table">
+
+<div class="service-row header">
+<span>#</span>
+<span>Driver</span>
+<span>Ride Type</span>
+<span>Trips (24H)</span>
+<span>Change</span>
+<span>Status</span>
+<span>Action</span>
+</div>
+
+
+<div class="service-row data">
+
+<span>01</span>
+
+<span class="dept">
+<i class="ri-taxi-line"></i>
+Driver Alex
+</span>
+
+<span>Airport Pickup</span>
+
+<span class="requests">
+<i class="ri-bar-chart-grouped-line"></i>
+<span class="req-num">142</span>
+</span>
+
+<span class="change up">+3.4%</span>
+
+<span class="status active">Active</span>
+
+<a href="404.html" class="action-btn">View</a>
+
+</div>
+
+
+<div class="service-row data">
+
+<span>02</span>
+
+<span class="dept">
+<i class="ri-car-line"></i>
+Driver John
+</span>
+
+<span>City Ride</span>
+
+<span class="requests">
+<i class="ri-bar-chart-grouped-line"></i>
+<span class="req-num">215</span>
+</span>
+
+<span class="change down">-1.2%</span>
+
+<span class="status active">Active</span>
+
+<a href="404.html" class="action-btn">View</a>
+
+</div>
+
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* LINE CHART */
+
+new Chart(document.getElementById("serviceChart"),{
+
+type:"line",
+
+data:{
+labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+
+datasets:[
+
+{
+label:"City Rides",
+data:[2200,2100,2500,2400,2700,2600,3000],
+borderColor:"#6c7cff",
+tension:.4
+},
+
+{
+label:"Airport Trips",
+data:[1200,1500,1400,1700,1600,1800,1750],
+borderColor:"#9c6cff",
+tension:.4
+}
+
+]
+},
+
+options:{
+plugins:{legend:{labels:{color:"#fff"}}},
+scales:{
+x:{ticks:{color:"#aaa"}},
+y:{ticks:{color:"#aaa"}}
+}
+}
+
+});
+
+
+/* DONUT */
+
+new Chart(document.getElementById("budgetChart"),{
+
+type:"doughnut",
+
+data:{
+labels:["City","Airport","Outstation","Rental"],
+
+datasets:[{
+data:[35,25,20,20],
+backgroundColor:["#6c7cff","#9c6cff","#4cc9f0","#4ade80"]
+}]
+},
+
+options:{
+plugins:{legend:{labels:{color:"#fff"}}}
+}
+
+});
+
+</script>
+
+</body>
+</html>

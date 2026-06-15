@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cab Service Platform</title>
+
+  <!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- REMIX ICON -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/booking.css">
+  <link rel="stylesheet" href="./css/reveal.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<!-- <div id="preloader">
+  <img id="loaderGif" src="./images/preloader.gif" alt="Loading...">
+</div> -->
+
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+    <h2 id="formTitle">Login to Book Your Ride</h2>
+    <p id="formSubtitle">Enter your details to access cab booking services</p>
+
+    <form id="authForm" onsubmit="handleAuthSubmit(event)">
+
+      <!-- SIGNUP ONLY -->
+      <input type="text" id="fullName" placeholder="Full Name" style="display:none;">
+      
+      <input type="tel" id="phoneNumber" placeholder="Phone Number">
+
+      <!-- EMAIL -->
+      <input type="email" placeholder="Email Address" required>
+
+      <!-- PASSWORD -->
+      <div class="password-field">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <i class="fa-solid fa-eye-slash toggle-eye" id="eyeIcon" onclick="togglePassword()"></i>
+      </div>
+
+      <!-- CONFIRM PASSWORD (SIGNUP ONLY) -->
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display:none;">
+
+      <button type="submit" class="login-submit" id="submitBtn">
+        Log In
+      </button>
+
+    </form>
+
+    <p class="switch-text">
+      <span id="switchText">Don't have an account?</span>
+      <a href="javascript:void(0)" onclick="toggleAuth()">Sign up</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+
+    <div class="nav__header">
+      <div class="nav__logo">
+        <a href="index.html">
+          <img src="./images/stackly_logo.webp" class="logo-img" alt="logo">
+        </a>
+      </div>
+
+      <div class="nav__menu__btn" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+
+    <ul class="nav__links" id="nav-links">
+      <li class="dropdown">
+        <a href="index.html">Home</a>
+        <i class="ri-arrow-down-s-line arrow"></i>
+        <ul class="dropdown-menu">
+          <li><a href="index2.html">Home Page 2</a></li>
+        </ul>
+      </li>
+
+      <!-- <li><a href="about.html">About Us</a></li> -->
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+<li>
+  <a href="javascript:void(0)" onclick="openLogin()">Login</a>
+</li>
+
+<li>
+  <a href="javascript:void(0)" onclick="openSignup()" class="signup-nav">Signup</a>
+</li>
+    </ul>
+
+  </nav>
+</header>
+
+
+<!-- CAB BOOKING HERO -->
+<section class="ride-hero">
+
+  <!-- BACKGROUND IMAGE -->
+  <div class="ride-bg"></div>
+
+  <!-- DARK OVERLAY -->
+  <div class="ride-overlay"></div>
+
+  <!-- CONTENT -->
+  <div class="ride-container">
+    <div class="ride-text reveal-fade">
+
+      <h1>Book Your Cab Ride Instantly</h1>
+
+      <p>
+        Need a quick ride across the city or an airport transfer?
+        Our cab booking service lets you reserve a ride in seconds
+        with professional drivers and comfortable vehicles.
+      </p>
+
+      <div class="ride-actions">
+        <a href="404.html" class="ride-btn book-ride">
+          <i class="ri-taxi-line"></i> Book a Ride
+        </a>
+
+        <a href="404.html" class="ride-btn call-book">
+          <i class="ri-phone-line"></i> Call for Booking
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="payment-section">
+
+  <h2 class="payment-heading reveal-fade">Choose Payment Method</h2>
+  <p class="payment-subtitle reveal-fade delay-1">Secure and flexible payment options for your ride</p>
+
+  <div class="payment-container">
+
+    <!-- CARD -->
+    <div class="payment-card active reveal-zoom">
+      <i class="ri-wallet-3-line"></i>
+      <h3>Cash</h3>
+      <p>Pay directly to the driver after your trip.</p>
+    </div>
+
+    <!-- UPI -->
+    <div class="payment-card reveal-zoom delay-1">
+      <i class="ri-smartphone-line"></i>
+      <h3>UPI</h3>
+      <p>Fast and secure payments using any UPI app.</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="payment-card reveal-zoom delay-2">
+      <i class="ri-bank-card-line"></i>
+      <h3>Credit / Debit Card</h3>
+      <p>Pay securely using your bank card.</p>
+    </div>
+
+    <!-- WALLET -->
+    <div class="payment-card reveal-zoom delay-3">
+      <i class="ri-secure-payment-line"></i>
+      <h3>Wallet</h3>
+      <p>Use your in-app wallet for quick payments.</p>
+    </div>
+
+  </div>
+
+  <!-- BUTTON -->
+  <button class="pay-btn" onclick="go404()">Confirm Payment</button>
+
+</section>
+
+<section class="taxi-booking">
+
+<h2 class="taxi-title reveal-fade">Book a Ride</h2>
+
+<div class="taxi-wrapper">
+
+<!-- LEFT IMAGE -->
+<div class="taxi-image reveal-left">
+<img src="./images/booking_image.webp" alt="Cab">
+</div>
+
+<!-- BOOKING FORM -->
+<div class="taxi-form-box reveal-right">
+
+<form id="taxiForm">
+
+<div class="taxi-row">
+<input type="text" placeholder="Full Name" id="taxiName">
+<input type="tel" placeholder="Phone Number" id="taxiPhone">
+</div>
+
+<div class="taxi-row">
+<input type="date" id="taxiPickupDate">
+<input type="date" id="taxiDropDate">
+</div>
+
+<input type="text" placeholder="Pickup Location" id="taxiPickupLocation">
+
+<select id="taxiCarType">
+<option value="">Select Your Cab</option>
+<option>Sedan</option>
+<option>SUV</option>
+<option>Mini</option>
+</select>
+
+<button type="submit" class="taxi-book-btn">Book Now</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- SERVICE STEPS -->
+<div class="taxi-steps">
+
+<div class="taxi-card reveal-zoom">
+<i class="ri-smartphone-line"></i>
+<h4>Online Ride Booking</h4>
+<p>Book your cab easily using our online booking form anytime.</p>
+</div>
+
+<div class="taxi-card reveal-zoom delay-1">
+<i class="ri-taxi-line"></i>
+<h4>Driver Arrives</h4>
+<p>Your driver will arrive quickly at your pickup location.</p>
+</div>
+
+<div class="taxi-card reveal-zoom delay-2">
+<i class="ri-road-map-line"></i>
+<h4>Enjoy Your Trip</h4>
+<p>Travel safely and comfortably to your destination.</p>
+</div>
+
+</div>
+
+
+<!-- CONTACT BOX -->
+<div class="taxi-help reveal-fade">
+<p>Having Trouble?</p>
+<h3>Contact Us : 123-234-1234</h3>
+</div>
+
+</section>
+
+
+<section class="cab-cta">
+
+  <div class="cab-cta-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="cab-cta-image reveal-left">
+      <img src="./images/cta_image.webp" alt="Cab Booking">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="cab-cta-content reveal-right">
+
+      <p class="cab-small">
+        <i class="ri-taxi-line"></i> QUICK CAB BOOKING
+      </p>
+
+      <h3>Book Your Cab Instantly</h3>
+
+      <div class="cab-cta-form">
+        <input type="text" placeholder="Enter Pickup Location">
+        <a href="404.html" class="cab-cta-btn">Book Now →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- INTERACTIVE FARE CALCULATOR SECTION (NEW) -->
+<section class="fare-estimator">
+  <div class="estimator-container">
+    <div class="estimator-content reveal-left">
+      <h2>Interactive Fare Estimator</h2>
+      <p>Estimate your journey cost instantly by entering the distance and selecting your preferred cab class.</p>
+      
+      <form class="estimator-form" onsubmit="calculateFare(event, 'booking')">
+        <div class="calc-group">
+          <label for="bookingcalcDistance">Estimated Distance (km)</label>
+          <div class="calc-input-wrapper">
+            <i class="ri-pin-distance-line"></i>
+            <input type="number" id="bookingcalcDistance" min="1" placeholder="Enter distance in km" required>
+          </div>
+        </div>
+        
+        <div class="calc-group">
+          <label for="bookingcalcCabType">Select Cab Type</label>
+          <div class="calc-input-wrapper">
+            <i class="ri-taxi-line"></i>
+            <select id="bookingcalcCabType" required>
+              <option value="" disabled selected>Choose a cab...</option>
+              <option value="12">Economy Cab (₹12/km)</option>
+              <option value="18">Standard Cab (₹18/km)</option>
+              <option value="25">Business Cab (₹25/km)</option>
+            </select>
+          </div>
+        </div>
+        
+        <button type="submit" class="calc-btn-submit">Calculate Estimated Fare</button>
+      </form>
+    </div>
+    
+    <div class="estimator-result-box reveal-right" id="bookingcalcResult">
+      <div class="dispatch-map-mockup">
+        <!-- Visual map grid lines -->
+        <div class="map-grid-bg"></div>
+        
+        <!-- Interactive route graphic -->
+        <div class="route-line-container">
+          <div class="route-point point-a">
+            <span class="point-dot"></span>
+            <span class="point-label">Pickup</span>
+          </div>
+          <div class="route-path-glowing">
+            <i class="ri-taxi-fill moving-cab"></i>
+          </div>
+          <div class="route-point point-b">
+            <span class="point-dot"></span>
+            <span class="point-label">Destination</span>
+          </div>
+        </div>
+        
+        <!-- Glass card floating over map -->
+        <div class="fare-receipt-card">
+          <div class="receipt-header">
+            <h4>Estimated Fare</h4>
+            <span class="price-display" id="bookingcalcPrice">₹0</span>
+          </div>
+          <div class="receipt-details">
+            <div class="receipt-row">
+              <span>Ride Class:</span>
+              <span id="bookingcalcCabClass" class="text-highlight">Economy Cab</span>
+            </div>
+            <div class="receipt-row">
+              <span>Distance:</span>
+              <span id="bookingcalcDistanceVal" class="text-highlight">0 km</span>
+            </div>
+          </div>
+          <a href="#taxiForm" class="estimator-book-btn">Confirm & Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION (NEW) -->
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h3>How do I pay for my ride?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>You can pay using cash, credit/debit cards, UPI, or digital mobile wallets directly inside the cab or through the app checkout system.</p>
+      </div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h3>Is there any cancellation fee?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>No cancellation fee is charged if you cancel at least 20 minutes before the scheduled pickup time. Otherwise, a standard cancellation fee of ₹50 may apply.</p>
+      </div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h3>Can I book a cab for outstation trips?</h3>
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, we offer flat-rate and per-kilometer outstation booking packages. Simply select 'Outstation' or select our pre-defined tour packages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER SECTION -->
+<footer class="gov-footer">
+
+  <div class="footer-container">
+
+    <!-- ABOUT CAB SERVICE -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./images/stackly_logo.webp" alt="Cab Service Logo">
+      </div>
+
+      <p>
+        Our cab service provides safe, reliable, and affordable rides
+        for city travel, airport transfers, and long-distance journeys.
+        With professional drivers and well-maintained vehicles,
+        we ensure a comfortable travel experience anytime, anywhere.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book a Ride</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL MEDIA -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul class="social-links">
+        <li>
+          <a href="404.html"><i class="ri-facebook-fill"></i> Facebook</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-twitter-x-line"></i> Twitter</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-instagram-line"></i> Instagram</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-linkedin-fill"></i> LinkedIn</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-youtube-fill"></i> YouTube</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- OUR SERVICES -->
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="404.html">City Rides</a></li>
+        <li><a href="404.html">Airport Pickup & Drop</a></li>
+        <li><a href="404.html">Outstation Trips</a></li>
+        <li><a href="404.html">Hourly Rentals</a></li>
+        <li><a href="404.html">Corporate Travel</a></li>
+      </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-col">
+      <h4>Customer Support</h4>
+      <ul>
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">Booking Support</a></li>
+        <li><a href="404.html">Safety Guidelines</a></li>
+        <li><a href="404.html">Driver Registration</a></li>
+        <li><a href="404.html">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2026 QuickRide Cab Services | All Rights Reserved</p>
+  </div>
+
+</footer>
+<script>
+  function go404(){
+  window.location.href = "404.html";
+}
+
+
+const cards = document.querySelectorAll(".payment-card");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+
+    cards.forEach(c => c.classList.remove("active"));
+
+    card.classList.add("active");
+
+  });
+});
+
+
+document.getElementById("taxiForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const name = document.getElementById("taxiName").value.trim();
+const phone = document.getElementById("taxiPhone").value.trim();
+const pickupDate = document.getElementById("taxiPickupDate").value;
+const dropDate = document.getElementById("taxiDropDate").value;
+const pickupLocation = document.getElementById("taxiPickupLocation").value.trim();
+const carType = document.getElementById("taxiCarType").value;
+
+if(!name || !phone || !pickupDate || !dropDate || !pickupLocation || !carType){
+
+alert("Please fill all fields before booking a cab.");
+return;
+
+}
+
+window.location.href="404.html";
+
+});
+
+</script>
+<script src="./js/script.js"></script>
+</body>
+</html>
